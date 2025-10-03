@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graf DFS Øveopgave</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        input, select, button {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .canvas-container {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin: 20px 0;
+            background: white;
+        }
+
+        canvas {
+            display: block;
+            cursor: crosshair;
+        }
+
+        .result {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .result.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .result.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .result.info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .instructions {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border-left: 4px solid #007bff;
+        }
+
+        .graph-info {
+            margin: 10px 0;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Graf DFS Øveopgave - Interaktiv Visualisering</h1>
+
+        <div class="instructions">
+            <h3>Instruktioner:</h3>
+            <ol>
+                <li>Klik på canvasset for at tilføje knuder</li>
+                <li>Klik på to knuder efter hinanden for at oprette kanter</li>
+                <li>Vælg start- og slutknude</li>
+                <li>Klik "Find Path" for at se DFS i aktion</li>
+                <li>Brug "Clear All" for at starte forfra</li>
+            </ol>
+        </div>
+
+        <div class="controls">
+            <div class="input-group">
+                <label for="startNode">Start knude:</label>
+                <select id="startNode">
+                    <option value="">Vælg start</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="endNode">Slut knude:</label>
+                <select id="endNode">
+                    <option value="">Vælg slut</option>
+                </select>
+            </div>
+
+            <button id="findPathBtn">Find Path (DFS)</button>
+            <button id="clearBtn">Clear All</button>
+            <button id="loadExampleBtn">Load Example</button>
+            <button id="generateExampleBtn">Generate Example</button>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="graphCanvas" width="800" height="500"></canvas>
+        </div>
+
+        <div id="result" class="result" style="display: none;"></div>
+
+        <div class="graph-info">
+            <strong>Graf information:</strong>
+            <div id="graphInfo">Klik på canvasset for at tilføje knuder</div>
+        </div>
+    </div>
+
+    <script src="graphs.js"></script>
+</body>
+</html>
